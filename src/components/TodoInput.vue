@@ -1,11 +1,24 @@
 <template>
     <div class="input-bar">
-        <input type="text" placeholder="添加一个新的待办事项..." class="todo-input" />
-        <button class="add-btn">添加</button>
+        <input type="text" v-model="inputText" placeholder="添加一个新的待办事项..." class="todo-input"
+            @keyup.enter="handleAdd" />
+        <button class="add-btn" @click="handleAdd">添加</button>
     </div>
 </template>
 
 <script setup>
+import { ref } from 'vue'
+
+const emit = defineEmits(['add'])
+
+const inputText = ref('')
+
+function handleAdd() {
+    const text = inputText.value.trim()
+    if (!text) return
+    emit('add', text)
+    inputText.value = ''
+}
 </script>
 
 <style scoped>

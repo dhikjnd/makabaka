@@ -2,23 +2,29 @@
     <section class="stats">
         <div class="stat-card">
             <div class="stat-icon">✅</div>
-            <div class="stat-value">2</div>
+            <div class="stat-value">{{ done }}</div>
             <div class="stat-label">已完成</div>
         </div>
         <div class="stat-card">
             <div class="stat-icon">⏳</div>
-            <div class="stat-value">3</div>
+            <div class="stat-value">{{ active }}</div>
             <div class="stat-label">进行中</div>
         </div>
         <div class="stat-card">
             <div class="stat-icon">📊</div>
-            <div class="stat-value">40%</div>
+            <div class="stat-value">{{ percent }}%</div>
             <div class="stat-label">完成率</div>
         </div>
     </section>
 </template>
 
 <script setup>
+defineProps({
+    total: { type: Number, default: 0 },
+    active: { type: Number, default: 0 },
+    done: { type: Number, default: 0 },
+    percent: { type: Number, default: 0 }
+})
 </script>
 
 <style scoped>
