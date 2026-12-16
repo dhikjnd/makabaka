@@ -1,18 +1,28 @@
 <template>
     <li class="todo-item" :class="{ completed: completed }">
         <span class="checkbox" :class="{ done: completed }">{{ completed ? '✓' : '' }}</span>
-        <span class="todo-text">{{ text }}</span>
+        <span class="todo-text" :title="isTruncated ? text : ''" :data-tip="isTruncated ? text : ''">{{ displayText
+            }}</span>
         <span class="tag" :class="`tag-${tagType}`">{{ tagLabel }}</span>
     </li>
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
     text: { type: String, default: '' },
     completed: { type: Boolean, default: false },
     tagType: { type: String, default: 'work' },
     tagLabel: { type: String, default: '工作' }
 })
+
+const MAX_LEN = 10
+
+const isTruncated = computed(() => props.text.length > MAX_LEN)
+const displayText = computed(() =>
+    isTruncated.value ? props.text.slice(0, MAX_LEN) + '…' : props.text
+)
 </script>
 
 <style scoped>
@@ -57,6 +67,38 @@ defineProps({
     flex: 1;
     font-size: 0.95rem;
     color: #333;
+    position: relative;
+    cursor: default;
+}
+
+.todo-text[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    z-index: 10;
+    max-width: 240px;
+    padding: 8px 12px;
+    background: #333;
+    color: #fff;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    border-radius: 6px;
+    white-space: normal;
+    word-break: break-all;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
+.todo-text[data-tip]:hover::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: calc(100% + 2px);
+    z-index: 11;
+    border: 6px solid transparent;
+    border-bottom-color: #333;
+    pointer-events: none;
 }
 
 .tag {
