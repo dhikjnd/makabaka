@@ -14,7 +14,7 @@
         </ul>
 
         <div class="card-footer">
-          <span class="summary">共 {{ todos.length }} 项，已完成 {{ completedCount }} 项</span>
+          <span class="summary">共 {{ todos.length }} 项，!!!!!!!!!已完成 {{ completedCount }} !!!!!!项</span>
           <div class="progress-bar">
             <div class="progress-fill" :style="{ width: progressPercent + '%' }"></div>
           </div>
